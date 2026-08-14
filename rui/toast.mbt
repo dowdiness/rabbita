@@ -396,8 +396,7 @@ fn toast_restore_pointer_state(state : ToastPointerState) -> Unit {
 
 ///|
 #cfg(target="js")
-fn toast_pointer_start(event : @dom.MouseEvent) -> Bool {
-  guard event.to_pointer_event() is Some(pointer) else { return false }
+fn toast_pointer_start(pointer : @dom.PointerEvent) -> Bool {
   if !pointer.get_is_primary() || pointer.get_button() != 0 {
     return false
   }
@@ -440,8 +439,7 @@ fn toast_pointer_start(event : @dom.MouseEvent) -> Bool {
 
 ///|
 #cfg(target="js")
-fn toast_pointer_move(event : @dom.MouseEvent) -> Bool {
-  guard event.to_pointer_event() is Some(pointer) else { return false }
+fn toast_pointer_move(pointer : @dom.PointerEvent) -> Bool {
   guard pointer.current_target().to_option() is Some(current_target) else {
     return false
   }
@@ -472,8 +470,7 @@ fn toast_pointer_move(event : @dom.MouseEvent) -> Bool {
 
 ///|
 #cfg(target="js")
-fn toast_pointer_end(event : @dom.MouseEvent) -> Int32 {
-  guard event.to_pointer_event() is Some(pointer) else { return 0 }
+fn toast_pointer_end(pointer : @dom.PointerEvent) -> Int32 {
   guard pointer.current_target().to_option() is Some(current_target) else {
     return 0
   }
@@ -500,8 +497,7 @@ fn toast_pointer_end(event : @dom.MouseEvent) -> Int32 {
 
 ///|
 #cfg(target="js")
-fn toast_pointer_cancel(event : @dom.MouseEvent) -> Unit {
-  guard event.to_pointer_event() is Some(pointer) else { return }
+fn toast_pointer_cancel(pointer : @dom.PointerEvent) -> Unit {
   guard pointer.current_target().to_option() is Some(current_target) else {
     return
   }
