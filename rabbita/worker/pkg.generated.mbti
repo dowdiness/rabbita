@@ -5,34 +5,38 @@ import {
   "moonbit-community/rabbita/cmd",
   "moonbit-community/rabbita/sub",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn listen(String, String, generation? : Int, on_event~ : @cmd.Emit[Event]) -> @sub.Sub
+pub fn listen(String, String, generation? : Int32, on_event~ : @cmd.Emit[Event]) -> @sub.Sub
 
-pub fn request(Connection, Json, reply~ : @cmd.Emit[Result[Json, Failure]], timeout_ms? : Int) -> @cmd.Cmd
+pub fn request(Connection, @json.Json, reply~ : @cmd.Emit[Result[@json.Json, Failure]], timeout_ms? : Int32) -> @cmd.Cmd
 
 // Errors
 
 // Types and methods
+#derive(Eq, Hash)
 pub struct Connection {
   // private fields
-} derive(Eq, Hash)
+}
 pub fn Connection::equal(Self, Self) -> Bool
-pub fn Connection::hash(Self) -> Int
+pub fn Connection::hash(Self) -> Int32
 pub fn Connection::hash_combine(Self, Hasher) -> Unit
 pub fn Connection::not_equal(Self, Self) -> Bool
 pub fn Connection::to_repr(Self) -> @debug.Repr
 pub impl @debug.Debug for Connection
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Event {
   Connected(Connection)
   Failed(Connection?, Failure)
-} derive(Eq, @debug.Debug)
+}
 pub fn Event::equal(Self, Self) -> Bool
 pub fn Event::not_equal(Self, Self) -> Bool
 pub fn Event::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Failure {
   Unavailable
   ConstructionFailed
@@ -43,7 +47,7 @@ pub(all) enum Failure {
   InvalidMessage
   Timeout
   InvalidTimeout
-} derive(Eq, @debug.Debug)
+}
 pub fn Failure::equal(Self, Self) -> Bool
 pub fn Failure::not_equal(Self, Self) -> Bool
 pub fn Failure::to_repr(Self) -> @debug.Repr

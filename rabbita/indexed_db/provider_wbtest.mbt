@@ -355,7 +355,7 @@ extern "js" fn set_fake_record(
 
 ///|
 extern "js" fn set_fake_unsupported_key_record(
-  key : Int,
+  key : Int32,
   value : String,
 ) -> Unit =
   #| (key, value) => {
@@ -374,31 +374,31 @@ extern "js" fn fake_record_at(key : String) -> String =
   #| }
 
 ///|
-extern "js" fn fake_open_count() -> Int =
+extern "js" fn fake_open_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.open_count ?? 0
 
 ///|
-extern "js" fn fake_transaction_count() -> Int =
+extern "js" fn fake_transaction_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.transaction_count ?? 0
 
 ///|
-extern "js" fn fake_abort_count() -> Int =
+extern "js" fn fake_abort_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.abort_count ?? 0
 
 ///|
-extern "js" fn fake_get_key_count() -> Int =
+extern "js" fn fake_get_key_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.get_key_count ?? 0
 
 ///|
-extern "js" fn fake_keyed_cursor_count() -> Int =
+extern "js" fn fake_keyed_cursor_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.keyed_cursor_count ?? 0
 
 ///|
-extern "js" fn fake_value_read_count() -> Int =
+extern "js" fn fake_value_read_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.value_read_count ?? 0
 
 ///|
-extern "js" fn fake_closed_count() -> Int =
+extern "js" fn fake_closed_count() -> Int32 =
   #| () => globalThis[Symbol.for("moonbit-community.rabbita.indexed-db.fake")]?.closed_count ?? 0
 
 ///|

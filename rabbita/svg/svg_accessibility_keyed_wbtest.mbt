@@ -15,7 +15,7 @@ test "svg edge paths expose accessibility and stable data attributes" {
       "path",
       props,
       @vdom.Children::Array(children),
-      namespace_uri=Some(svg_namespace)
+      namespace_uri=Some(svg_namespace),
     ) => {
       assert_eq(svg_namespace, @dom.namespace_svg)
       assert_eq(children.length(), 0)
@@ -52,7 +52,7 @@ test "svg keyed node retains EdgeId child keys for VDOM reconciliation" {
       "svg",
       _,
       @vdom.Children::Map(actual),
-      namespace_uri=Some(svg_namespace)
+      namespace_uri=Some(svg_namespace),
     ) => {
       assert_eq(svg_namespace, @dom.namespace_svg)
       assert_true(actual.get("edge-a") is Some(_))

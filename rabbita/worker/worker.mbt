@@ -1,8 +1,9 @@
 ///|
 /// Identity of one installed Worker, not a logical subscription name.
+#derive(Eq, Hash)
 pub struct Connection {
   priv id : UInt64
-} derive(Eq, Hash)
+}
 
 ///|
 pub impl Debug for Connection with fn to_repr(_) {
@@ -20,6 +21,7 @@ pub extend Connection with @debug.Debug::{to_repr}
 
 ///|
 /// Redacted transport failures. None imply that remote effects were rolled back.
+#derive(Eq, Debug)
 pub(all) enum Failure {
   Unavailable
   ConstructionFailed
@@ -30,7 +32,7 @@ pub(all) enum Failure {
   InvalidMessage
   Timeout
   InvalidTimeout
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Failure with Eq::{equal, not_equal}
@@ -39,10 +41,11 @@ pub extend Failure with Eq::{equal, not_equal}
 pub extend Failure with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Event {
   Connected(Connection)
   Failed(Connection?, Failure)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Event with Eq::{equal, not_equal}
@@ -90,7 +93,7 @@ fn worker_sub_loader(
 pub fn listen(
   key : String,
   url : String,
-  generation? : Int = 0,
+  generation~ : Int32 = 0,
   on_event~ : @cmd.Emit[Event],
 ) -> @sub.Sub {
   @sub.custom_sub(
@@ -103,11 +106,11 @@ pub fn listen(
 
 ///|
 extenum @cmd.Extension += {
-  WorkerRequest(Connection, String, Int, @cmd.Emit[Result[Json, Failure]])
+  WorkerRequest(Connection, String, Int32, @cmd.Emit[Result[Json, Failure]])
   WorkerDelivery(
     Connection,
     Result[Json, Failure],
-    @cmd.Emit[Result[Json, Failure]]
+    @cmd.Emit[Result[Json, Failure]],
   )
 }
 
@@ -164,7 +167,7 @@ pub fn request(
   connection : Connection,
   payload : Json,
   reply~ : @cmd.Emit[Result[Json, Failure]],
-  timeout_ms? : Int = 15000,
+  timeout_ms~ : Int32 = 15000,
 ) -> @cmd.Cmd {
   op.request(WorkerRequest(connection, payload.stringify(), timeout_ms, reply))
 }

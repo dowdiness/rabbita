@@ -20,9 +20,9 @@ priv struct ProviderState {
   store : Store
   mut database : @dom.IDBDatabase?
   mut opening : @dom.IDBOpenDBRequest?
-  mut opening_generation : Int
-  mut next_generation : Int
-  mut connection_generation : Int
+  mut opening_generation : Int32
+  mut next_generation : Int32
+  mut connection_generation : Int32
   mut queue : Array[Pending]
   mut dispatching : Bool
 }
@@ -64,12 +64,12 @@ fn is_unavailable_error(name : String) -> Bool {
 }
 
 ///|
-fn is_quota_error(name : String, code : Int) -> Bool {
+fn is_quota_error(name : String, code : Int32) -> Bool {
   name == "QuotaExceededError" || code == 22 || code == 1014
 }
 
 ///|
-fn read_failure(name : String, _code : Int) -> ReadOutcome {
+fn read_failure(name : String, _code : Int32) -> ReadOutcome {
   if is_unavailable_error(name) {
     Err(ReadError::Unavailable)
   } else {
@@ -78,7 +78,7 @@ fn read_failure(name : String, _code : Int) -> ReadOutcome {
 }
 
 ///|
-fn write_failure(name : String, code : Int) -> WriteOutcome {
+fn write_failure(name : String, code : Int32) -> WriteOutcome {
   if is_unavailable_error(name) {
     Some(WriteError::Unavailable)
   } else if is_quota_error(name, code) {
@@ -89,7 +89,7 @@ fn write_failure(name : String, code : Int) -> WriteOutcome {
 }
 
 ///|
-fn scan_failure(name : String, code : Int) -> EntriesOutcome {
+fn scan_failure(name : String, code : Int32) -> EntriesOutcome {
   if is_unavailable_error(name) {
     Err(ReadError::Unavailable)
   } else {
@@ -136,7 +136,7 @@ fn finish_entries(operation : Pending, result : EntriesOutcome) -> Unit {
 fn fail_queued(
   state : @ref.Ref[ProviderState],
   name : String,
-  code : Int,
+  code : Int32,
 ) -> Unit {
   let queued = state.val.queue
   state.val.queue = []
@@ -154,7 +154,7 @@ fn fail_queued(
 ///|
 fn invalidate_database(
   state : @ref.Ref[ProviderState],
-  generation : Int,
+  generation : Int32,
   database : @dom.IDBDatabase,
 ) -> Unit {
   guard state.val.connection_generation == generation else { return }
@@ -169,9 +169,9 @@ fn invalidate_database(
 ///|
 fn fail_open(
   state : @ref.Ref[ProviderState],
-  generation : Int,
+  generation : Int32,
   name : String,
-  code : Int,
+  code : Int32,
 ) -> Unit {
   guard state.val.opening_generation == generation else { return }
   state.val.opening = None
@@ -290,12 +290,12 @@ fn start_get_transaction(
     completed.val = true
     finish_get(operation, result)
   }
-  let record_failure = (name : String, code : Int) => {
+  let record_failure = (name : String, code : Int32) => {
     if failure.val is None {
       failure.val = Some(read_failure(name, code))
     }
   }
-  let fail = (name : String, code : Int) => {
+  let fail = (name : String, code : Int32) => {
     guard !completed.val else { return }
     record_failure(name, code)
     match transaction.abort_safe() {
@@ -392,12 +392,12 @@ fn start_apply_transaction(
     completed.val = true
     finish_apply(operation, result)
   }
-  let record_failure = (name : String, code : Int) => {
+  let record_failure = (name : String, code : Int32) => {
     if failure.val is None {
       failure.val = Some(write_failure(name, code))
     }
   }
-  let fail = (name : String, code : Int) => {
+  let fail = (name : String, code : Int32) => {
     guard !completed.val else { return }
     record_failure(name, code)
     match transaction.abort_safe() {
@@ -467,12 +467,12 @@ fn start_contains(state : @ref.Ref[ProviderState], operation : Pending) -> Unit 
             done.val = true
             finish_contains(operation, result)
           }
-          let record_failure = (name : String, code : Int) => {
+          let record_failure = (name : String, code : Int32) => {
             if failure.val is None {
               failure.val = Some(read_failure(name, code).unwrap_err())
             }
           }
-          let fail = (name : String, code : Int) => {
+          let fail = (name : String, code : Int32) => {
             guard !done.val else { return }
             record_failure(name, code)
             match transaction.abort_safe() {
@@ -557,12 +557,12 @@ fn start_entries_transaction(
     completed.val = true
     finish_entries(operation, result)
   }
-  let record_failure = (name : String, code : Int) => {
+  let record_failure = (name : String, code : Int32) => {
     if failure.val is None {
       failure.val = Some(scan_failure(name, code))
     }
   }
-  let fail = (name : String, code : Int) => {
+  let fail = (name : String, code : Int32) => {
     guard !completed.val else { return }
     record_failure(name, code)
     match transaction.abort_safe() {

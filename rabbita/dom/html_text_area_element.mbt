@@ -63,32 +63,34 @@ pub extern "js" fn HTMLTextAreaElement::set_default_value(
 ///|
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/textLength
 #cfg(target="js")
-pub extern "js" fn HTMLTextAreaElement::get_text_length(self : Self) -> Int = "(self) => self.textLength"
+pub extern "js" fn HTMLTextAreaElement::get_text_length(self : Self) -> Int32 = "(self) => self.textLength"
 
 ///|
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionStart
 #cfg(target="js")
-pub extern "js" fn HTMLTextAreaElement::get_selection_start(self : Self) -> Int = "(self) => self.selectionStart"
+pub extern "js" fn HTMLTextAreaElement::get_selection_start(
+  self : Self,
+) -> Int32 = "(self) => self.selectionStart"
 
 ///|
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionStart
 #cfg(target="js")
 pub extern "js" fn HTMLTextAreaElement::set_selection_start(
   self : Self,
-  value : Int,
+  value : Int32,
 ) -> Unit = "(self, value) => self.selectionStart = value"
 
 ///|
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionEnd
 #cfg(target="js")
-pub extern "js" fn HTMLTextAreaElement::get_selection_end(self : Self) -> Int = "(self) => self.selectionEnd"
+pub extern "js" fn HTMLTextAreaElement::get_selection_end(self : Self) -> Int32 = "(self) => self.selectionEnd"
 
 ///|
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionEnd
 #cfg(target="js")
 pub extern "js" fn HTMLTextAreaElement::set_selection_end(
   self : Self,
-  value : Int,
+  value : Int32,
 ) -> Unit = "(self, value) => self.selectionEnd = value"
 
 ///|
@@ -118,9 +120,9 @@ pub extern "js" fn HTMLTextAreaElement::select(self : Self) -> Unit = "(self) =>
 #cfg(target="js")
 pub extern "js" fn HTMLTextAreaElement::set_selection_range(
   self : Self,
-  start : Int,
-  end : Int,
-  direction? : @js.Optional[String] = @js.Optional::undefined(),
+  start : Int32,
+  end : Int32,
+  direction~ : @js.Optional[String] = @js.Optional::undefined(),
 ) -> Unit = "(self, start, end, direction) => self.setSelectionRange(start, end, direction)"
 
 ///|
@@ -139,9 +141,9 @@ pub extern "js" fn HTMLTextAreaElement::set_range_text(
 pub extern "js" fn HTMLTextAreaElement::set_range_text_with_range(
   self : Self,
   replacement : String,
-  start : Int,
-  end : Int,
-  selection_mode? : @js.Optional[String] = @js.Optional::undefined(),
+  start : Int32,
+  end : Int32,
+  selection_mode~ : @js.Optional[String] = @js.Optional::undefined(),
 ) -> Unit =
   #| (self, replacement, start, end, selectionMode) =>
   #|   self.setRangeText(replacement, start, end, selectionMode)

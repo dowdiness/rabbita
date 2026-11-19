@@ -5,20 +5,21 @@ using @rabbita {type Cmd, type Emit, type Html, type Val}
 using @html {button, div, h1, p}
 
 ///|
+#derive(Eq)
 priv struct Model {
   url : String
-  generation : Int
+  generation : Int32
   connected : @worker.Connection?
-  next_id : Int
+  next_id : Int32
   status : String
   results : String
   tagger : Bool
-  old_count : Int
-  new_count : Int
+  old_count : Int32
+  new_count : Int32
   mounted : Bool
   pending_ids : Array[String]
-  settlements : Int
-} derive(Eq)
+  settlements : Int32
+}
 
 ///|
 priv enum Msg {
@@ -219,7 +220,7 @@ fn send_request(
   model : Model,
   emit : Emit[Msg],
   value : String,
-  timeout_ms : Int,
+  timeout_ms : Int32,
 ) -> (Model, Cmd) {
   let id = "r\{model.next_id}"
   match model.connected {

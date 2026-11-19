@@ -1,14 +1,19 @@
 ///|
 /// A handle to one IndexedDB database and object store.
+#derive(Eq, Hash)
 pub struct Store {
   name : String
-  version : Int
+  version : Int32
   store_name : String
-} derive(Eq, Hash)
+}
 
 ///|
 /// Construct a store handle.
-pub fn Store::Store(name : String, version : Int, store_name : String) -> Store {
+pub fn Store::Store(
+  name : String,
+  version : Int32,
+  store_name : String,
+) -> Store {
   { name, version, store_name, }
 }
 
@@ -19,41 +24,46 @@ pub impl @debug.Debug for Store with fn to_repr(_) {
 
 ///|
 /// Result of reading one record.
+#derive(Eq, Debug)
 pub(all) enum Lookup {
   Missing
   Found(String)
   Unsupported
-} derive(Eq, Debug)
+}
 
 ///|
 /// Read-side storage failure.
+#derive(Eq, Debug)
 pub(all) suberror ReadError {
   Unavailable
-  Failed(String, Int)
-} derive(Eq, Debug)
+  Failed(String, Int32)
+}
 
 ///|
 /// Write-side storage failure.
+#derive(Eq, Debug)
 pub(all) suberror WriteError {
   Unavailable
   QuotaExceeded
-  Failed(String, Int)
-} derive(Eq, Debug)
+  Failed(String, Int32)
+}
 
 ///|
 /// One cursor entry. Unsupported records are retained in their cursor position.
+#derive(Eq, Debug)
 pub(all) enum Entry {
   StringRecord(String, String)
   UnsupportedValue(String)
-  UnsupportedKey(Int)
-} derive(Eq, Debug)
+  UnsupportedKey(Int32)
+}
 
 ///|
 /// An atomic string-store mutation.
+#derive(Eq, Debug)
 pub(all) enum Mutation {
   Set(String, String)
   Delete(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Entry with @moonbitlang/core/debug.Debug::{to_repr}

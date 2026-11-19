@@ -42,7 +42,7 @@ pub fn keyed_node(
   tag : String,
   attrs : Attrs,
   children : Map[String, Svg],
-  ns? : String = @dom.namespace_svg,
+  ns~ : String = @dom.namespace_svg,
 ) -> Svg {
   let vnode = @vdom.VNode::elem(
     tag,
