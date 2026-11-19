@@ -1,8 +1,8 @@
 ///|
 priv struct Pending {
   complete : (Result[Json, Failure]) -> Unit
-  timeout_ms : Int
-  mut timer : Int
+  timeout_ms : Int32
+  mut timer : Int32
 }
 
 ///|
@@ -130,7 +130,7 @@ fn install_worker(
 fn start_request(
   connection : Connection,
   payload : String,
-  timeout_ms : Int,
+  timeout_ms : Int32,
   complete : (Result[Json, Failure]) -> Unit,
 ) -> Unit {
   guard browser_available() else { return complete(Err(Unavailable)) }

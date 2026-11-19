@@ -80,7 +80,7 @@ extern "js" fn ffi_local_storage() -> @js.Nullable[Storage] =
 pub extern "js" fn IDBFactory::open(
   self : Self,
   name : String,
-  version : Int,
+  version : Int32,
 ) -> IDBOpenDBRequest = "(factory, name, version) => factory.open(name, version)"
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest/onsuccess
@@ -135,7 +135,7 @@ pub extern "js" fn IDBOpenDBRequest::get_error_name(self : Self) -> String = "(r
 
 ///|
 #cfg(target="js")
-pub extern "js" fn IDBOpenDBRequest::get_error_code(self : Self) -> Int = "(request) => request.error?.code ?? 0"
+pub extern "js" fn IDBOpenDBRequest::get_error_code(self : Self) -> Int32 = "(request) => request.error?.code ?? 0"
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/createObjectStore
 
@@ -228,7 +228,7 @@ pub extern "js" fn IDBTransaction::get_error_name(self : Self) -> String = "(tra
 
 ///|
 #cfg(target="js")
-pub extern "js" fn IDBTransaction::get_error_code(self : Self) -> Int = "(transaction) => transaction.error?.code ?? 0"
+pub extern "js" fn IDBTransaction::get_error_code(self : Self) -> Int32 = "(transaction) => transaction.error?.code ?? 0"
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/put
 
@@ -304,7 +304,7 @@ pub extern "js" fn IDBRequest::get_error_name(self : Self) -> String = "(request
 
 ///|
 #cfg(target="js")
-pub extern "js" fn IDBRequest::get_error_code(self : Self) -> Int = "(request) => request.error?.code ?? 0"
+pub extern "js" fn IDBRequest::get_error_code(self : Self) -> Int32 = "(request) => request.error?.code ?? 0"
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/IDBCursorWithValue/value
 

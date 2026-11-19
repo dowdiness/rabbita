@@ -1,7 +1,7 @@
 ///|
 // SSR's native renderer cannot import this JS-only package. This regression
 // exercises the separate JS/server guard, including a server Worker polyfill.
-extern "js" fn with_server_worker(probe : () -> Unit) -> Int =
+extern "js" fn with_server_worker(probe : () -> Unit) -> Int32 =
   #| probe => {
   #|   const previous = Object.getOwnPropertyDescriptor(globalThis, "Worker");
   #|   let constructions = 0;

@@ -54,11 +54,11 @@ extern "js" fn native_close(native : NativeWorker) -> Unit =
   #| }
 
 ///|
-extern "js" fn timer_start(ms : Int, callback : () -> Unit) -> Int =
+extern "js" fn timer_start(ms : Int32, callback : () -> Unit) -> Int32 =
   #| (ms, callback) => setTimeout(callback, ms)
 
 ///|
-extern "js" fn timer_clear(id : Int) -> Unit =
+extern "js" fn timer_clear(id : Int32) -> Unit =
   #| id => clearTimeout(id)
 
 ///|
