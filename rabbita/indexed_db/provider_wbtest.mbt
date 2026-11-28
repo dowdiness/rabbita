@@ -448,6 +448,8 @@ fn test_store() -> Store {
 }
 
 ///|
+// Result is ordinary data here; preserve the existing caller contract.
+#warnings("-result_error_return")
 fn read(store : Store, key : String) -> ReadOutcome {
   let mut result : ReadOutcome = Ok(Lookup::Missing)
   enqueue_get(store, key, next => result = next)
@@ -455,6 +457,8 @@ fn read(store : Store, key : String) -> ReadOutcome {
 }
 
 ///|
+// Result is ordinary data here; preserve the existing caller contract.
+#warnings("-result_error_return")
 fn contains(store : Store, key : String) -> Result[Bool, ReadError] {
   let mut result : Result[Bool, ReadError] = Ok(false)
   enqueue_contains(store, key, next => result = next)
@@ -469,6 +473,8 @@ fn write(store : Store, mutations : Array[Mutation]) -> WriteOutcome {
 }
 
 ///|
+// Result is ordinary data here; preserve the existing caller contract.
+#warnings("-result_error_return")
 fn list(store : Store) -> EntriesOutcome {
   let mut result : EntriesOutcome = Err(ReadError::Failed("pending", 1))
   enqueue_entries(store, next => result = next)
