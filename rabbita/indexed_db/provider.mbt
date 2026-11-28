@@ -69,6 +69,8 @@ fn is_quota_error(name : String, code : Int32) -> Bool {
 }
 
 ///|
+// Result is ordinary data here; preserve the existing caller contract.
+#warnings("-result_error_return")
 fn read_failure(name : String, _code : Int32) -> ReadOutcome {
   if is_unavailable_error(name) {
     Err(ReadError::Unavailable)
@@ -89,6 +91,8 @@ fn write_failure(name : String, code : Int32) -> WriteOutcome {
 }
 
 ///|
+// Result is ordinary data here; preserve the existing caller contract.
+#warnings("-result_error_return")
 fn scan_failure(name : String, code : Int32) -> EntriesOutcome {
   if is_unavailable_error(name) {
     Err(ReadError::Unavailable)
