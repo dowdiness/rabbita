@@ -1,0 +1,16 @@
+import {
+  "moonbit-community/rabbita/cmd",
+  "moonbit-community/rabbita/dom",
+  "moonbit-community/rabbita/js",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+}
+
+import {
+  "moonbit-community/rabbita/testing",
+  "moonbitlang/async",
+} for "wbtest"
+
+warnings = "-unused_package"
+
+supported_targets = "js"

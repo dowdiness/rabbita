@@ -121,7 +121,7 @@ pub fn iframe(style? : Array[String], id? : String, class? : String, hidden? : B
 
 pub fn img(style? : Array[String], id? : String, class? : String, hidden? : Bool, src? : String, alt? : String, title? : String, width? : Int32, height? : Int32, srcset? : String, sizes? : String, loading? : String, decoding? : String, attrs? : Attrs) -> Html
 
-pub fn input(input_type? : InputType, name? : String, value? : String, checked? : Bool, read_only? : Bool, multiple? : Bool, accept? : String, placeholder? : String, auto_complete? : String, style? : Array[String], max? : Int32, min? : Int32, step? : Int32, maxlength? : Int32, minlength? : Int32, pattern? : String, size? : Int32, width? : Int32, height? : Int32, id? : String, class? : String, title? : String, hidden? : Bool, required? : Bool, autofocus? : Bool, list? : String, inputmode? : String, on_change? : @cmd.Emit[String], on_input? : @cmd.Emit[String], attrs? : Attrs) -> Html
+pub fn input(input_type? : InputType, name? : String, value? : String, checked? : Bool, read_only? : Bool, multiple? : Bool, accept? : String, placeholder? : String, auto_complete? : String, style? : Array[String], max? : Int32, min? : Int32, step? : Int32, maxlength? : Int32, minlength? : Int32, pattern? : String, size? : Int32, width? : Int32, height? : Int32, id? : String, class? : String, title? : String, hidden? : Bool, required? : Bool, autofocus? : Bool, list? : String, inputmode? : String, on_change? : @cmd.Emit[String], on_input? : @cmd.Emit[String], on_files? : @cmd.Emit[FixedArray[@dom.File]], attrs? : Attrs) -> Html
 
 pub fn[C : IsChildren] ins(style? : Array[String], id? : String, class? : String, title? : String, hidden? : Bool, attrs? : Attrs, C) -> Html
 
@@ -437,6 +437,7 @@ pub fn Attrs::on_focus(Self, (@dom.FocusEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_input(Self, (@dom.InputEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_keydown(Self, (@dom.KeyboardEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_keyup(Self, (@dom.KeyboardEvent) -> @cmd.Cmd) -> Self
+pub fn Attrs::on_lostpointercapture(Self, (@dom.PointerEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_mousedown(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_mouseenter(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_mouseleave(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
@@ -445,10 +446,10 @@ pub fn Attrs::on_mouseout(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_mouseover(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_mouseup(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_paste(Self, (@dom.ClipboardEvent) -> @cmd.Cmd) -> Self
-pub fn Attrs::on_pointercancel(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
-pub fn Attrs::on_pointerdown(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
-pub fn Attrs::on_pointermove(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
-pub fn Attrs::on_pointerup(Self, (@dom.MouseEvent) -> @cmd.Cmd) -> Self
+pub fn Attrs::on_pointercancel(Self, (@dom.PointerEvent) -> @cmd.Cmd) -> Self
+pub fn Attrs::on_pointerdown(Self, (@dom.PointerEvent) -> @cmd.Cmd) -> Self
+pub fn Attrs::on_pointermove(Self, (@dom.PointerEvent) -> @cmd.Cmd) -> Self
+pub fn Attrs::on_pointerup(Self, (@dom.PointerEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_reset(Self, (@dom.Event) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_scroll(Self, (@dom.UIEvent) -> @cmd.Cmd) -> Self
 pub fn Attrs::on_submit(Self, (@dom.Event) -> @cmd.Cmd) -> Self

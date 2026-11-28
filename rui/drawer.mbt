@@ -77,10 +77,9 @@ fn drawer_restore_style_property(
 // Gesture data lives only for this pointer capture; native HTML owns open/close.
 #cfg(target="js")
 fn drawer_pointer_start(
-  event : @dom.MouseEvent,
+  pointer : @dom.PointerEvent,
   direction : DrawerDirection,
 ) -> Unit {
-  guard event.to_pointer_event() is Some(pointer) else { return }
   if pointer.get_default_prevented() ||
     !pointer.get_is_primary() ||
     (pointer.get_pointer_type() == "mouse" && pointer.get_button() != 0) {
@@ -142,7 +141,9 @@ fn drawer_pointer_start(
       style, "--rui-drawer-backdrop-opacity", original_opacity,
     )
     if swipe_area.has_pointer_capture(pointer_id) {
-      swipe_area.release_pointer_capture(pointer_id)
+      swipe_area.release_pointer_capture(pointer_id) catch {
+        @dom.DOMExceptionError(..) => ()
+      }
     }
   }
   fn on_move(event : @dom.Event) -> Unit {
@@ -218,7 +219,9 @@ fn drawer_pointer_start(
   for (name, listener) in listeners {
     surface.add_event_listener(name, listener)
   }
-  swipe_area.set_pointer_capture(pointer_id)
+  swipe_area.set_pointer_capture(pointer_id) catch {
+    @dom.DOMExceptionError(..) => cleanup(pointer.as_event())
+  }
 }
 
 ///|

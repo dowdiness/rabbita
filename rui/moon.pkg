@@ -9,7 +9,15 @@ import {
   "moonbit-community/rabbita/sub",
   "moonbit-community/rabbita/svg",
   "moonbitlang/core/string",
+  "moonbitlang/core/debug",
 }
+
+// The generated non-JS async whitebox driver consumes this import.
+import {
+  "moonbitlang/async",
+} for "wbtest"
+
+warnings = "-unused_package"
 
 supported_targets = "js+native+wasm"
 
