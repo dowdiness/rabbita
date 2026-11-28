@@ -184,7 +184,7 @@ test('long unbroken toast text stays inside the notification surface', async ({ 
   await page.goto('/');
 
   await page.getByRole('button', { name: 'Show long path toast' }).click();
-  const pathToast = page.locator('[data-slot="toast"]').last();
+  const pathToast = page.getByRole('status');
   await expect(pathToast).toBeVisible();
   await expect(
     pathToast.locator('[data-slot="toast-description"]'),
@@ -195,22 +195,22 @@ test('long unbroken toast text stays inside the notification surface', async ({ 
   await expect(pathToast).toBeHidden();
 
   await page.getByRole('button', { name: 'Show long title toast' }).click();
-  const titleToast = page.locator('[data-slot="toast"]').last();
+  const titleToast = page.getByRole('status');
   await expect(titleToast).toBeVisible();
   await expectToastContentContained(titleToast);
 
   await page.setViewportSize({ width: 360, height: 640 });
   await page.getByRole('button', { name: 'Dismiss all toasts' }).click();
-  await expect(page.locator('[data-slot="toast"]')).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveCount(0);
   await page.getByRole('button', { name: 'Show long path toast' }).click();
-  const narrowToast = page.locator('[data-slot="toast"]');
+  const narrowToast = page.getByRole('status');
   await expect(narrowToast).toBeVisible();
   await expectToastContentContained(narrowToast);
   await narrowToast.getByRole('button', { name: 'Close notification' }).click();
   await expect(narrowToast).toBeHidden();
 
   await page.getByRole('button', { name: 'Show long title toast' }).click();
-  const narrowTitleToast = page.locator('[data-slot="toast"]');
+  const narrowTitleToast = page.getByRole('status');
   await expect(narrowTitleToast).toBeVisible();
   await expectToastContentContained(narrowTitleToast);
   await narrowTitleToast

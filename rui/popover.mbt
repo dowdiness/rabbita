@@ -46,7 +46,9 @@ const PopoverTitleStyle : String = "margin:0;font-size:0.875rem;line-height:1.25
 const PopoverDescriptionStyle : String = "margin:0;color:var(--rui-muted-foreground,oklch(0.556 0 0));font-size:0.875rem;line-height:1.25rem"
 
 ///|
-const PopupOpenStyle : String = "visibility:visible;opacity:1;pointer-events:auto;transform:scale(1)"
+/// Opening must make contents focusable on the first frame. Keep visibility
+/// transitions for closing, while opacity and transform still animate entry.
+const PopupOpenStyle : String = "visibility:visible;opacity:1;pointer-events:auto;transform:scale(1);transition-property:opacity,transform,display,overlay"
 
 ///|
 const PopupClosedStyle : String = "visibility:hidden;opacity:0;pointer-events:none;transform:scale(0.95)"
