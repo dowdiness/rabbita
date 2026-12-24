@@ -31,49 +31,41 @@ fn op_invoke(
 ) -> @cmd.OpCont[Cmd] raise @cmd.Unhandled {
   match extension {
     DialogShow(id, modal) =>
-      AfterLayout(() => {
-        let dialog = @dom.document()
-          .get_element_by_id(id)
-          .unwrap()
-          .to_html_element()
-          .unwrap()
-          .to_html_dialog_element()
-          .unwrap()
+      with_dialog(id, dialog => {
         if modal {
           dialog.show_modal()
         } else {
           dialog.show()
         }
-        @cmd.none
       })
     DialogClose(id, return_value) =>
-      AfterLayout(() => {
-        if @dom.document().get_element_by_id(id).to_option() is Some(element) {
-          let dialog = element
-            .to_html_element()
-            .unwrap()
-            .to_html_dialog_element()
-            .unwrap()
-          dialog.close(return_value=@js.Optional::from_option(return_value))
-        }
-        @cmd.none
+      with_dialog(id, dialog => {
+        dialog.close(return_value=@js.Optional::from_option(return_value))
       })
     DialogRequestClose(id, return_value) =>
-      AfterLayout(() => {
-        let dialog = @dom.document()
-          .get_element_by_id(id)
-          .unwrap()
-          .to_html_element()
-          .unwrap()
-          .to_html_dialog_element()
-          .unwrap()
+      with_dialog(id, dialog => {
         dialog.request_close(
           return_value=@js.Optional::from_option(return_value),
         )
-        @cmd.none
       })
     _ => raise Unhandled
   }
+}
+
+///|
+/// Act on a dialog once the page is drawn. An update between the command and
+/// the drawing may already have removed the dialog, so there is nothing to do.
+#cfg(target="js")
+fn with_dialog(
+  id : String,
+  act : (@dom.HTMLDialogElement) -> Unit,
+) -> @cmd.OpCont[Cmd] {
+  AfterLayout(() => {
+    if @dom.document().get_element_by_id(id).to_option() is Some(element) {
+      act(element.to_html_element().unwrap().to_html_dialog_element().unwrap())
+    }
+    @cmd.none
+  })
 }
 
 ///|
