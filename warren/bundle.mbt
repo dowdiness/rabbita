@@ -43,7 +43,7 @@ async fn validate_bundle_tree(dir : SourcePath) -> Unit {
 
 ///|
 fn bundle_bytes_expression(bytes : Bytes) -> String {
-  guard bytes.length() > 4096 else { bytes.to_string() }
+  guard bytes.length() > 4096 else { Show::to_string(bytes) }
   // A multiline Bytes literal compiles to static storage, without rebuilding
   // the resource on the heap. Keep source lines short for large binary files.
   let out = StringBuilder()
