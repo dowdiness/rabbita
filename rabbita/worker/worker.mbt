@@ -1,8 +1,8 @@
 ///|
 /// Identity of one installed Worker, not a logical subscription name.
 #derive(Eq, Hash)
-pub struct Connection {
-  priv id : UInt64
+struct Connection {
+  id : UInt64
 }
 
 ///|
